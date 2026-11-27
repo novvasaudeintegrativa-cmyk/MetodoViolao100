@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design system — Método Violão 100</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+ .ds section{padding:56px 0;border-top:1px solid var(--border)}
+ .ds h2{font-size:clamp(26px,4vw,38px)}
+ .ds .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+ .ds .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+ .sw{border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden;background:var(--card)}
+ .sw i{display:block;height:72px;border-bottom:1px solid var(--border)}
+ .sw div{padding:12px 14px;font-size:13px}
+ .sw b{display:block;font-weight:600}
+ .sw code,.ds code{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+ .sp{display:flex;align-items:center;gap:16px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+ .sp i{display:block;height:12px;background:var(--primary);border-radius:2px}
+ .sp code{width:150px;flex:none}
+ .spec{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--border)}
+ .spec .label{margin:0}
+ .rd{display:flex;gap:20px;flex-wrap:wrap}
+ .rd div{width:96px;height:64px;background:var(--card);border:1px solid var(--border-strong);display:grid;place-items:center;font-size:12px;color:var(--muted)}
+ @media(max-width:700px){.spec{grid-template-columns:1fr;gap:8px}}
+</style>
+</head>
+<body class="ds">
+<div class="wrap" style="padding-top:64px;padding-bottom:40px">
+ <span class="eyebrow">Design system</span>
+ <h1>Método Violão <span class="hl">100</span></h1>
+ <p style="margin-top:20px;color:var(--muted);max-width:560px">Tokens e componentes da landing page. Tudo vem de <code>styles.css</code>, o mesmo arquivo usado pela LP.</p>
+</div>
+
+<!-- Cores -->
+<section><div class="wrap">
+ <span class="label">01 · Cores</span><h2>Cores</h2>
+ <div class="grid">
+  <div class="sw"><i style="background:#ff801f"></i><div><b>primary / accent / ring</b><code>#ff801f</code></div></div>
+  <div class="sw"><i style="background:#000"></i><div><b>canvas</b><code>#000</code></div></div>
+  <div class="sw"><i style="background:#050505"></i><div><b>alt (faixa)</b><code>#050505</code></div></div>
+  <div class="sw"><i style="background:#18181b"></i><div><b>card</b><code>#18181b</code></div></div>
+  <div class="sw"><i style="background:#fafafa"></i><div><b>fg</b><code>#fafafa</code></div></div>
+  <div class="sw"><i style="background:rgba(250,250,250,.64)"></i><div><b>muted</b><code>rgba(250,250,250,.64)</code></div></div>
+  <div class="sw"><i style="background:rgba(240,240,240,.12)"></i><div><b>border</b><code>rgba(240,240,240,.12)</code></div></div>
+  <div class="sw"><i style="background:rgba(240,240,240,.22)"></i><div><b>border-strong</b><code>rgba(240,240,240,.22)</code></div></div>
+ </div>
+</div></section>
+
+<!-- Tipografia -->
+<section><div class="wrap">
+ <span class="label">02 · Tipografia</span><h2>Tipografia</h2>
+ <div class="spec"><span class="label">Display · Inter 900</span><div><h1 style="font-size:clamp(36px,6vw,64px)">Violão em 100 níveis</h1></div></div>
+ <div class="spec"><span class="label">Título · Inter 900</span><div><h2 style="margin:0">Você já tentou e não evoluiu?</h2></div></div>
+ <div class="spec"><span class="label">Card · Inter 800</span><div><h3 style="font-size:22px">Poucos minutos por dia</h3></div></div>
+ <div class="spec"><span class="label">Destaque · Inter 600</span><div class="big-q" style="margin:0">Mais de 10.000 alunos já seguem o método.</div></div>
+ <div class="spec"><span class="label">Corpo · Inter 400</span><div style="color:var(--muted);max-width:560px">Siga um caminho claro, com aulas diretas e poucos minutos por dia, do básico ao avançado.</div></div>
+ <div class="spec"><span class="label">Rótulo · Mono 700</span><div><span class="label" style="display:inline">Conteúdo · 11px · .16em</span></div></div>
+</div></section>
+
+<!-- Espaçamento -->
+<section><div class="wrap">
+ <span class="label">03 · Espaçamento e forma</span><h2>Espaçamento</h2>
+ <p class="sub">Escala de 4px. Seções usam <code>--s9</code> (88px), 60px no mobile. Gap de grid: 14px.</p>
+ <div>
+  <div class="sp"><code>--s1 · 4px</code><i style="width:4px"></i></div>
+  <div class="sp"><code>--s2 · 8px</code><i style="width:8px"></i></div>
+  <div class="sp"><code>--s3 · 12px</code><i style="width:12px"></i></div>
+  <div class="sp"><code>--s4 · 16px</code><i style="width:16px"></i></div>
+  <div class="sp"><code>--s5 · 24px</code><i style="width:24px"></i></div>
+  <div class="sp"><code>--s6 · 32px</code><i style="width:32px"></i></div>
+  <div class="sp"><code>--s7 · 48px</code><i style="width:48px"></i></div>
+  <div class="sp"><code>--s8 · 64px</code><i style="width:64px"></i></div>
+  <div class="sp"><code>--s9 · 88px</code><i style="width:88px"></i></div>
+ </div>
+ <h3 style="font-size:20px;margin:40px 0 16px">Raios</h3>
+ <div class="rd">
+  <div style="border-radius:3px">chip · 3px</div>
+  <div style="border-radius:4px">botão · 4px</div>
+  <div style="border-radius:8px">card · 8px</div>
+  <div style="border-radius:9999px">pill</div>
+ </div>
+ <h3 style="font-size:20px;margin:40px 0 8px">Layout</h3>
+ <p style="color:var(--muted)">Container 1040px, gutter 20px. Grids: 4 colunas, 3 colunas, 2 colunas abaixo de 820px e 1 coluna abaixo de 480px. Bordas de 1px; sem sombras, exceto o brilho laranja da oferta.</p>
+</div></section>
+
+<!-- Componentes -->
+<section><div class="wrap">
+ <span class="label">04 · Componentes</span><h2>Componentes</h2>
+
+ <h3 style="font-size:20px;margin:24px 0 16px">Botões</h3>
+ <div class="row">
+  <a class="btn" href="#">Primário</a>
+  <a class="btn ghost" href="#">Ghost</a>
+ </div>
+ <div style="margin-top:14px"><a class="btn big" href="#">Grande, largura total</a></div>
+
+ <h3 style="font-size:20px;margin:40px 0 16px">Rótulos, tag e chips</h3>
+ <div class="row">
+  <span class="eyebrow" style="margin:0">Eyebrow</span>
+  <span class="tag">60% off</span>
+  <div class="chips" style="margin:0"><span>Básico</span><span>Intermediário</span><span>Avançado</span></div>
+ </div>
+
+ <h3 style="font-size:20px;margin:40px 0 16px">Cards</h3>
+ <div class="grid4" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
+  <div class="card"><div class="n">01</div><h3>Card numerado</h3><p>Rótulo mono, título e texto de apoio.</p></div>
+  <div class="card"><span class="label">Conteúdo</span><h3 style="margin-top:10px;font-size:20px">Card com chips</h3><div class="chips"><span>Apostilas</span><span>Desafios</span></div></div>
+  <div class="card stat"><span class="label">Professor</span><div class="big-q">Card de destaque com citação.</div><div class="bars"><i style="width:90%"></i><i style="width:70%"></i></div></div>
+ </div>
+
+ <h3 style="font-size:20px;margin:40px 0 16px">Depoimento</h3>
+ <div class="t-grid" style="grid-template-columns:minmax(0,420px)">
+  <div class="t"><p>“Citação do aluno, abreviada com [...] quando necessário.”</p><div class="who"><div class="av">M</div><div><b>Nome do aluno</b><span>Aluno</span></div></div></div>
+ </div>
+
+ <h3 style="font-size:20px;margin:40px 0 16px">FAQ</h3>
+ <details open><summary>Pergunta frequente</summary><p>Resposta curta e direta.</p></details>
+ <details><summary>Outra pergunta</summary><p>Resposta.</p></details>
+
+ <h3 style="font-size:20px;margin:40px 0 16px">Caixa de oferta</h3>
+ <div class="box">
+  <span class="tag">60% off</span>
+  <h3>Nome do produto</h3>
+  <ul class="inc"><li>Item incluso</li><li>Outro item incluso</li></ul>
+  <div class="old">De R$ 750,00 por</div>
+  <div class="price"><small>12x de</small>R$ 29,90</div>
+  <div class="cash">ou R$ 299,60 à vista</div>
+  <a class="btn big" href="#">Garantir acesso vitalício</a>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><p>Design system da LP · veja também DESIGN.md</p></div></footer>
+</body>
+</html>
