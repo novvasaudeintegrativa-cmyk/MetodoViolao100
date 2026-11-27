@@ -107,6 +107,7 @@
       f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*');
     };
     send('unMute'); send('setVolume', [100]); send('seekTo', [0, true]); send('playVideo');
+    window.__vslUnmuted = true;
     b.hidden = true;
   });
 })();
@@ -182,6 +183,9 @@
   window.addEventListener('message', function (e) {
     if (e.source !== f.contentWindow) return;
     var d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (_) { return; } }
+    if (window.__vslUnmuted) { b.hidden = true; return; }
+    // se o som foi ligado pelo controle do próprio player, esconde o botão de vez
+    if (d && d.info && d.info.muted === false) { window.__vslUnmuted = true; b.hidden = true; return; }
     if (d && (d.event === 'onReady' || d.event === 'initialDelivery' || d.event === 'infoDelivery')) b.hidden = false;
     if (d && d.event === 'onError') b.hidden = true;
   });
