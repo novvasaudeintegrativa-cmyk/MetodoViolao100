@@ -155,27 +155,7 @@
   requestAnimationFrame(tick);
 })();
 
-/* ---------- 5. Black Friday: contagem regressiva ---------- */
-(function () {
-  var bf = document.getElementById('bf');
-  if (!bf || typeof BF_END === 'undefined') return;
-  var end = new Date(BF_END).getTime();
-  var q = function (u) { return bf.querySelector('[data-u="' + u + '"]'); };
-  var p = function (n) { return String(n).padStart(2, '0'); };
-  function tick() {
-    var ms = end - Date.now();
-    if (isNaN(end) || ms <= 0) { bf.classList.add('ended'); return false; }
-    var s = Math.floor(ms / 1000);
-    q('d').textContent = p(Math.floor(s / 86400));
-    q('h').textContent = p(Math.floor(s % 86400 / 3600));
-    q('m').textContent = p(Math.floor(s % 3600 / 60));
-    q('s').textContent = p(s % 60);
-    return true;
-  }
-  if (tick()) { var t = setInterval(function () { if (!tick()) clearInterval(t); }, 1000); }
-})();
-
-/* ---------- 6. VSL: só mostra o botão de som se o player carregou ---------- */
+/* ---------- 5. VSL: só mostra o botão de som se o player carregou ---------- */
 (function () {
   var f = document.getElementById('vsl'), b = document.getElementById('unmute');
   if (!f || !b) return;
